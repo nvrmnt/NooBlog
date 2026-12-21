@@ -24,7 +24,7 @@ Markdown 本身只能表达结构，不能表达「这句话要标红」。写�
 
 <span style="color:#2f9e44">森林绿：用于正面案例、通过、推荐。</span>
 
-<span style="color:#2f6bf2">主题蓝：与站点主色一致，适合链接式强调。</span>
+<span style="color:#0d7f8a">主题青：与站点主色一致，适合链接式强调。</span>
 
 <span style="color:#7048e8">葡萄紫：适合引用、灵感类内容。</span>
 
@@ -70,13 +70,13 @@ Markdown 本身只能表达结构，不能表达「这句话要标红」。写�
 
 <span style="font-size:24px">24px：小标题级别的重点句。</span>
 
-<span style="font-size:32px;font-weight:700;color:#2f6bf2">32px：一句话总结。</span>
+<span style="font-size:32px;font-weight:700;color:#0d7f8a">32px：一句话总结。</span>
 
 ## 下划线与组合样式
 
 <u>下划线</u>可以用来表示专有名词或需要特别留意的词。
 
-样式可以自由组合，例如 <span style="color:#2f6bf2;font-weight:700">加粗的蓝色重点</span>，或者 <span style="background-color:#ffe58f;color:#b45309;font-weight:700">高亮加粗的琥珀色提醒</span>。
+样式可以自由组合，例如 <span style="color:#0d7f8a;font-weight:700">加粗的青色重点</span>，或者 <span style="background-color:#ffe58f;color:#b45309;font-weight:700">高亮加粗的琥珀色提醒</span>。
 
 ---
 
@@ -85,7 +85,7 @@ Markdown 本身只能表达结构，不能表达「这句话要标红」。写�
 上面每一段特殊样式的文字，本质上都是这样的 HTML：
 
 ```html
-<span style="color:#2f6bf2;font-size:20px">文字内容</span>
+<span style="color:#0d7f8a;font-size:20px">文字内容</span>
 ```
 
 在写作台里不需要手写它们：**选中文字 → 点击「样式」→ 选择颜色 / 字体 / 字号**，编辑器会自动帮你包好；再点一次「清除样式」就能还原。右侧的实时预览和线上文章的效果是一致的。

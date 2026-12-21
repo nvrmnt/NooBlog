@@ -693,6 +693,16 @@ class Studio {
     /* ================= 外观 ================= */
 
     applyAdminTheme() {
+        // 配色跟随博客前台（同一域名下共享 localStorage 的 nooblog-palette），默认青岚
+        let palette = "mist";
+        try {
+            const savedPalette = localStorage.getItem("nooblog-palette") || "mist";
+            if (["mist", "iris", "pine", "sand"].includes(savedPalette)) palette = savedPalette;
+        } catch (e) {
+            palette = "mist";
+        }
+        document.documentElement.dataset.palette = palette;
+
         let saved = "auto";
         try {
             saved = localStorage.getItem(S.theme) || "auto";

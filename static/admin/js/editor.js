@@ -41,7 +41,7 @@ const COLOR_PRESETS = [
     { value: "#e8890c", name: "琥珀橙" },
     { value: "#2f9e44", name: "森林绿" },
     { value: "#0c8599", name: "湖水青" },
-    { value: "#2f6bf2", name: "主题蓝" },
+    { value: "#0d7f8a", name: "主题青" },
     { value: "#7048e8", name: "葡萄紫" },
     { value: "#d6336c", name: "玫瑰粉" },
     { value: "#64748b", name: "岩石灰" },

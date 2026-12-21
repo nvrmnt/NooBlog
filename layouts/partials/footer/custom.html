@@ -1,8 +1,8 @@
-{{- /* 全站悬浮组件：阅读进度条、阅读设置面板（字体切换 / 字号调节）、回到顶部、Toast */ -}}
+{{- /* 全站悬浮组件：阅读进度条、阅读设置面板（配色 / 动态效果 / 字体 / 字号）、回到顶部、Toast */ -}}
 <div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span></div>
 
 <div class="float-dock" id="float-dock">
-    <button class="dock-btn" id="reading-settings-toggle" type="button" aria-label="阅读设置：字体与字号" aria-expanded="false" aria-controls="reading-panel" title="字体与字号">Aa</button>
+    <button class="dock-btn" id="reading-settings-toggle" type="button" aria-label="阅读设置：外观与字体" aria-expanded="false" aria-controls="reading-panel" title="外观与字体">Aa</button>
     <button class="dock-btn" id="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
     </button>
@@ -14,6 +14,23 @@
         <button type="button" id="reading-panel-close" aria-label="关闭阅读设置">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
+    </div>
+
+    <div class="rp-label">配色方案</div>
+    <div class="rp-palettes" id="rp-palettes" role="group" aria-label="切换配色方案">
+        <button type="button" data-palette="mist" title="青岚：雾青底色 + 松石青主色"><i class="rp-dot" style="--p1:#2cc7c0;--p2:#7db5f2;--p3:#f2d3ab"></i><span>青岚</span></button>
+        <button type="button" data-palette="iris" title="鸢尾：藕荷底 + 靛紫主色"><i class="rp-dot" style="--p1:#7a76ff;--p2:#ea8fd4;--p3:#69c1f2"></i><span>鸢尾</span></button>
+        <button type="button" data-palette="pine" title="松林：浅苔底 + 松绿主色"><i class="rp-dot" style="--p1:#33b57e;--p2:#9bd96b;--p3:#59c3d6"></i><span>松林</span></button>
+        <button type="button" data-palette="sand" title="暖砂：亚麻底 + 陶土橙主色"><i class="rp-dot" style="--p1:#ee9a55;--p2:#f0c56a;--p3:#e88f8f"></i><span>暖砂</span></button>
+    </div>
+
+    <div class="rp-label">动态效果</div>
+    <div class="rp-motion-row">
+        <div>
+            <strong>3D 倾斜 · 流光边框 · 过渡动画</strong>
+            <small>关闭后页面保持静态，更省电</small>
+        </div>
+        <button type="button" class="rp-switch" id="rp-motion-switch" role="switch" aria-checked="true" aria-label="动态效果开关"><span></span></button>
     </div>
 
     <div class="rp-label">正文字体</div>
@@ -32,7 +49,7 @@
         <button type="button" id="rp-size-inc" aria-label="增大字号">A+</button>
     </div>
 
-    <p class="rp-tip">设置保存在当前浏览器，仅影响你自己的阅读效果。</p>
+    <p class="rp-tip">以上设置保存在当前浏览器，仅影响你自己的阅读效果。</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

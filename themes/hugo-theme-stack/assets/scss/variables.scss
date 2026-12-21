@@ -1,8 +1,9 @@
-$defaultTagBackgrounds: #2f6bf2, #0ea5a4, #e0663a, #8b5cf6, #d9467a;
+$defaultTagBackgrounds: #0d7f8a, #2f7d5b, #5856d6, #b05a2a, #b0466f;
 $defaultTagColors: #fff, #fff, #fff, #fff, #fff;
 
 /*
-*   Global style
+*   Global style —— 默认配色「青岚」（雾青底 + 松石青主色，柔和不刺眼）
+*   其它配色在 assets/scss/custom.scss 的 html[data-palette="…"] 中覆盖
 */
 :root {
     --main-top-padding: 18px;
@@ -15,29 +16,54 @@ $defaultTagColors: #fff, #fff, #fff, #fff, #fff;
         --main-top-padding: 36px;
     }
 
-    --body-background: #f3f5f9;
+    /* 画布与氛围光斑（玻璃拟态需要背后有色彩可透） */
+    --body-background: #e2e9ee;
+    --bg-base: #e2e9ee;
+    --orb-1: rgba(98, 196, 190, 0.55);
+    --orb-2: rgba(130, 176, 235, 0.48);
+    --orb-3: rgba(244, 210, 168, 0.42);
 
-    --accent-color: #2f6bf2;
-    --accent-color-darker: #1d54d0;
+    /* 主色与强调 */
+    --accent-color: #0d7f8a;
+    --accent-color-darker: #0a646e;
     --accent-color-text: #ffffff;
-    --accent-soft: rgba(47, 107, 242, 0.09);
-    --body-text-color: #5b6577;
+    --accent-soft: rgba(13, 127, 138, 0.1);
+    --body-text-color: #4f5f6b;
+
+    /* 流光边框颜色 */
+    --beam-1: #2cc7c0;
+    --beam-2: #7db5f2;
+    --beam-3: #b9a8ff;
+
+    /* 玻璃拟态 */
+    --glass-blur: 20px;
+    --glass-saturate: 165%;
 
     --tag-border-radius: 999px;
 
     --section-separation: 22px;
 
-    --scrollbar-thumb: rgba(100, 116, 139, 0.32);
+    --scrollbar-thumb: rgba(51, 84, 98, 0.28);
     --scrollbar-track: transparent;
 
     &[data-scheme="dark"] {
-        --body-background: #0d1017;
-        --accent-color: #7aa2ff;
-        --accent-color-darker: #a6c0ff;
-        --accent-color-text: #0b1220;
-        --accent-soft: rgba(122, 162, 255, 0.14);
-        --body-text-color: rgba(255, 255, 255, 0.66);
-        --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+        --body-background: #0e161c;
+        --bg-base: #0e161c;
+        --orb-1: rgba(45, 150, 148, 0.3);
+        --orb-2: rgba(64, 106, 172, 0.28);
+        --orb-3: rgba(160, 122, 84, 0.16);
+
+        --accent-color: #63d2d6;
+        --accent-color-darker: #93e5e8;
+        --accent-color-text: #04252a;
+        --accent-soft: rgba(99, 210, 214, 0.14);
+        --body-text-color: rgba(232, 243, 245, 0.68);
+
+        --beam-1: #4fe0da;
+        --beam-2: #7fb4ff;
+        --beam-3: #c4b5ff;
+
+        --scrollbar-thumb: rgba(220, 240, 244, 0.22);
         --scrollbar-track: transparent;
     }
 }
@@ -57,19 +83,20 @@ $defaultTagColors: #fff, #fff, #fff, #fff, #fff;
 }
 
 /*
-*   Card style
+*   Card style —— 半透明玻璃底
 */
 :root {
-    --card-background: #ffffff;
-    --card-background-selected: #eef2fb;
-    --card-border-color: rgba(15, 23, 42, 0.07);
+    --card-background: rgba(255, 255, 255, 0.6);
+    --card-background-solid: #f3f7f9;
+    --card-background-selected: rgba(255, 255, 255, 0.78);
+    --card-border-color: rgba(255, 255, 255, 0.62);
 
-    --card-text-color-main: #111827;
-    --card-text-color-secondary: #5b6577;
-    --card-text-color-tertiary: #8b94a7;
-    --card-separator-color: rgba(15, 23, 42, 0.08);
+    --card-text-color-main: #16232b;
+    --card-text-color-secondary: #4c5c68;
+    --card-text-color-tertiary: #778793;
+    --card-separator-color: rgba(22, 35, 43, 0.09);
 
-    --card-border-radius: 16px;
+    --card-border-radius: 18px;
 
     --card-padding: 18px;
 
@@ -88,13 +115,14 @@ $defaultTagColors: #fff, #fff, #fff, #fff, #fff;
     }
 
     &[data-scheme="dark"] {
-        --card-background: #151a23;
-        --card-background-selected: #1f2837;
-        --card-border-color: rgba(255, 255, 255, 0.07);
-        --card-text-color-main: rgba(255, 255, 255, 0.92);
-        --card-text-color-secondary: rgba(255, 255, 255, 0.66);
-        --card-text-color-tertiary: rgba(255, 255, 255, 0.46);
-        --card-separator-color: rgba(255, 255, 255, 0.08);
+        --card-background: rgba(22, 32, 41, 0.58);
+        --card-background-solid: #172129;
+        --card-background-selected: rgba(255, 255, 255, 0.12);
+        --card-border-color: rgba(255, 255, 255, 0.09);
+        --card-text-color-main: rgba(238, 247, 249, 0.94);
+        --card-text-color-secondary: rgba(226, 240, 243, 0.68);
+        --card-text-color-tertiary: rgba(226, 240, 243, 0.46);
+        --card-separator-color: rgba(255, 255, 255, 0.09);
     }
 }
 
@@ -118,65 +146,73 @@ $defaultTagColors: #fff, #fff, #fff, #fff, #fff;
 */
 :root {
     --blockquote-border-size: 4px;
-    --blockquote-background-color: #f5f7fb;
+    --blockquote-background-color: rgba(255, 255, 255, 0.5);
 
     --heading-border-size: 4px;
 
-    --link-background-color: 47, 107, 242;
+    --link-background-color: 13, 127, 138;
     --link-background-opacity: 0.5;
     --link-background-opacity-hover: 0.7;
 
-    --pre-background-color: #f6f8fc;
-    --pre-text-color: #1f2937;
+    --pre-background-color: #eef4f6;
+    --pre-text-color: #1f2b33;
 
-    --code-background-color: rgba(15, 23, 42, 0.06);
-    --code-text-color: #33415c;
+    --code-background-color: rgba(13, 80, 90, 0.08);
+    --code-text-color: #274c56;
 
-    --table-border-color: rgba(15, 23, 42, 0.1);
-    --table-header-background-color: #f5f7fb;
+    --table-border-color: rgba(22, 35, 43, 0.11);
+    --table-header-background-color: rgba(255, 255, 255, 0.5);
     --tr-even-background-color: transparent;
 
-    --kbd-border-color: rgba(15, 23, 42, 0.18);
+    --kbd-border-color: rgba(22, 35, 43, 0.18);
 
     &[data-scheme="dark"] {
         --code-background-color: rgba(255, 255, 255, 0.09);
-        --code-text-color: #c9d4ea;
+        --code-text-color: #c9dbe0;
 
         --table-border-color: rgba(255, 255, 255, 0.1);
         --table-header-background-color: rgba(255, 255, 255, 0.05);
         --tr-even-background-color: transparent;
 
-        --blockquote-background-color: #1a2130;
+        --blockquote-background-color: rgba(255, 255, 255, 0.05);
         --kbd-border-color: rgba(255, 255, 255, 0.22);
     }
 }
 
 /*
-*   Shadow style
+*   Shadow style —— 玻璃高光 + 柔和投影
 */
 :root {
-    --shadow-l1: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
-    --shadow-l2: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 30px rgba(15, 23, 42, 0.09);
-    --shadow-l3: 0 6px 16px rgba(15, 23, 42, 0.07), 0 22px 44px rgba(15, 23, 42, 0.1);
-    --shadow-l4: 0 24px 48px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.08);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    --shadow-l1: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(18, 52, 64, 0.05),
+        0 8px 24px rgba(18, 52, 64, 0.07);
+    --shadow-l2: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(18, 52, 64, 0.06),
+        0 16px 36px rgba(18, 52, 64, 0.12);
+    --shadow-l3: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px rgba(18, 52, 64, 0.09),
+        0 26px 52px rgba(18, 52, 64, 0.14);
+    --shadow-l4: 0 24px 56px rgba(12, 38, 48, 0.2), 0 6px 18px rgba(12, 38, 48, 0.1);
 
     &[data-scheme="dark"] {
-        --shadow-l1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.24);
-        --shadow-l2: 0 4px 10px rgba(0, 0, 0, 0.35), 0 16px 34px rgba(0, 0, 0, 0.36);
-        --shadow-l3: 0 10px 24px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.4);
-        --shadow-l4: 0 24px 56px rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.4);
+        --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        --shadow-l1: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3),
+            0 8px 22px rgba(0, 0, 0, 0.26);
+        --shadow-l2: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35),
+            0 18px 38px rgba(0, 0, 0, 0.38);
+        --shadow-l3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.42),
+            0 26px 54px rgba(0, 0, 0, 0.44);
+        --shadow-l4: 0 28px 64px rgba(0, 0, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.42);
     }
 }
 
 [data-scheme="light"] {
-    --pre-text-color: #1f2937;
-    --pre-background-color: #f6f8fc;
+    --pre-text-color: #1f2b33;
+    --pre-background-color: #eef4f6;
     @import "partials/highlight/light.scss";
 }
 
 [data-scheme="dark"] {
     --pre-text-color: #f8f8f2;
-    --pre-background-color: #11161f;
+    --pre-background-color: #0d141b;
     @import "partials/highlight/dark.scss";
 }
 

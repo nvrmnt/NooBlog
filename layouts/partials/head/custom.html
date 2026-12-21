@@ -9,11 +9,19 @@
             var scale = parseFloat(localStorage.getItem("nooblog-font-scale") || "1");
             if (!(scale >= 0.85 && scale <= 1.3)) scale = 1;
             doc.style.setProperty("--font-scale", String(scale));
+            var palette = localStorage.getItem("nooblog-palette") || "mist";
+            if (["mist", "iris", "pine", "sand"].indexOf(palette) === -1) palette = "mist";
+            doc.dataset.palette = palette;
+            var motion = localStorage.getItem("nooblog-motion");
+            if (motion !== "on" && motion !== "off") {
+                motion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+            }
+            doc.dataset.motion = motion;
         } catch (e) {}
     })();
 </script>
-<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e2e9ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e161c" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 {{- if and .IsPage (eq .Section "post") -}}
     {{- $ld := dict

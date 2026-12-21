@@ -1,16 +1,17 @@
 ---
 title: 关于
 description: 关于这个博客
-slug: about
-date: 2026-12-21T10:00:00+08:00
+date: "2026-12-21T10:00:00+08:00"
+lastmod: "2026-12-21T23:29:23+08:00"
 aliases:
-  - "/关于/"
+  - /关于/
+comments: false
 menu:
   main:
     weight: -50
     params:
       icon: user
-comments: false
+slug: about
 ---
 
 你好，欢迎来到 **NooBlog**。
@@ -19,9 +20,9 @@ comments: false
 
 ## 关于我
 
-- 喜欢安静地写点东西，也喜欢把想法做成看得见的小项目
-- 正在学习如何把复杂的事情讲简单
-- 相信长期主义和一点点好奇心
+- 喜欢做点让人有成就感的小项目
+- 正在学习如何把复杂的事情变简单
+- 希望可以获得幸福
 
 ## 关于本站
 

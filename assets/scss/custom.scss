@@ -1996,24 +1996,38 @@ main.main {
 }
 
 .search-form {
-    --button-size: 56px;
+    --button-size: 48px;
 
     &.widget {
-        --button-size: 52px;
+        --button-size: 44px;
     }
 
-    input {
-        padding: 26px 52px 10px 16px;
+    p {
+        position: relative;
+        margin: 0;
+    }
+
+    /* 单行搜索框：定高 + 占位提示垂直居中
+       （原主题按「上方小标签 + 下方输入」留了 26px 顶部内边距，导致高度偏大且提示文字不居中） */
+    input,
+    &.widget input {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        height: 48px;
+        padding: 0 52px 0 16px;
         border: 1px solid var(--card-border-color);
         border-radius: 14px;
         box-shadow: var(--shadow-l1);
-        font-size: 1.45rem;
+        font-size: 1.5rem;
         font-family: inherit;
+        line-height: 1.4;
         color: var(--card-text-color-main);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
         &::placeholder {
             color: var(--card-text-color-tertiary);
+            opacity: 1;
         }
 
         &:focus {
@@ -2023,23 +2037,40 @@ main.main {
         }
     }
 
+    /* 侧栏搜索小部件：更紧凑的单行高度 */
+    &.widget input {
+        height: 44px;
+        padding: 0 46px 0 14px;
+        font-size: 1.42rem;
+    }
+
+    /* 标题标签视觉上隐藏（读屏器仍可读到），避免与占位提示挤在同一行 */
+    label,
     &.widget label {
-        top: 8px;
-        inset-inline-start: 16px;
-        font-size: 1.16rem;
-        letter-spacing: 0.04em;
-        color: var(--card-text-color-tertiary);
+        position: absolute;
+        top: auto;
+        left: auto;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
         pointer-events: none;
     }
 
-    label {
-        top: 12px;
-        inset-inline-start: 18px;
-    }
-
     button {
+        top: 0;
         inset-inline-end: 4px;
         width: var(--button-size);
+        height: 100%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         svg {
             width: 18px;

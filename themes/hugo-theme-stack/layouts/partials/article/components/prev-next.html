@@ -1,0 +1,25 @@
+{{- /* 上一篇（更早发布）/ 下一篇（更新发布） */ -}}
+{{- $older := false -}}
+{{- $newer := false -}}
+{{- with .PrevInSection -}}
+    {{- if .Date.Before $.Date -}}{{- $older = . -}}{{- else -}}{{- $newer = . -}}{{- end -}}
+{{- end -}}
+{{- with .NextInSection -}}
+    {{- if .Date.Before $.Date -}}{{- $older = . -}}{{- else -}}{{- $newer = . -}}{{- end -}}
+{{- end -}}
+{{- if or $older $newer -}}
+<nav class="article-prevnext" aria-label="上一篇与下一篇">
+    {{- with $older -}}
+    <a class="prev-post" href="{{ .RelPermalink }}">
+        <span class="prevnext-label">{{ partial "helper/icon" "arrow-back" }}上一篇</span>
+        <span class="prevnext-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+    {{- with $newer -}}
+    <a class="next-post" href="{{ .RelPermalink }}">
+        <span class="prevnext-label">下一篇{{ partial "helper/icon" "arrow-back" }}</span>
+        <span class="prevnext-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+</nav>
+{{- end -}}

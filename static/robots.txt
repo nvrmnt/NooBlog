@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hugo-main/admin/
+
+Sitemap: https://nvrmnt.github.io/hugo-main/sitemap.xml

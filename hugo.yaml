@@ -1,0 +1,175 @@
+baseURL: "https://nvrmnt.github.io/hugo-main/"
+languageCode: zh-CN
+defaultContentLanguage: zh-cn
+hasCJKLanguage: true
+title: NooBlog
+copyright: "窝嫩叠"
+timeZone: Asia/Shanghai
+
+theme: hugo-theme-stack
+
+# 构建信息
+enableGitInfo: false
+enableEmoji: true
+
+# 分页：每页 6 篇
+pagination:
+  pagerSize: 6
+
+# 固定链接（保持与旧站一致的 /p/:slug/ 结构，旧链接不失效）
+permalinks:
+  post: /p/:slug/
+  page: /:slug/
+
+params:
+  mainSections:
+    - post
+  featuredImageField: image
+  rssFullContent: true
+  favicon: "favicon.ico"
+
+  footer:
+    since: 2025
+    customText: ""
+
+  dateFormat:
+    published: 2006-01-02
+    lastUpdated: 2006-01-02 15:04
+
+  sidebar:
+    emoji: 🍥
+    subtitle: free as a bird
+    avatar:
+      enabled: true
+      local: true
+      src: img/avatar.png
+
+  article:
+    headingAnchor: true
+    math: false
+    toc: true
+    readingTime: true
+    license:
+      enabled: true
+      default: 本文采用 CC BY-NC-SA 4.0 许可协议，转载请注明出处。
+
+  # 评论默认关闭（纯静态站点无后端）。如需开启，将 enabled 改为 true 并配置 giscus 等 provider。
+  comments:
+    enabled: false
+    provider: giscus
+    giscus:
+      repo:
+      repoID:
+      category:
+      categoryID:
+      mapping: pathname
+      lightTheme: light
+      darkTheme: dark
+      reactionsEnabled: 1
+      emitMetadata: 0
+
+  widgets:
+    homepage:
+      - type: search
+      - type: archives
+        params:
+          limit: 5
+      - type: categories
+        params:
+          limit: 10
+      - type: tag-cloud
+        params:
+          limit: 20
+    page:
+      - type: toc
+
+  opengraph:
+    twitter:
+      site:
+      card: summary_large_image
+
+  defaultImage:
+    opengraph:
+      enabled: false
+      local: false
+      src:
+
+  colorScheme:
+    toggle: true
+    default: auto
+
+  imageProcessing:
+    cover:
+      enabled: true
+    content:
+      enabled: true
+
+menu:
+  main:
+    - identifier: categories
+      name: 分类
+      url: /categories/
+      weight: -80
+      params:
+        icon: categories
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: -70
+      params:
+        icon: tag
+
+  social:
+    - identifier: github
+      name: GitHub
+      url: https://github.com/nvrmnt/hugo-main
+      params:
+        icon: brand-github
+    - identifier: bilibili
+      name: Bilibili
+      url: https://space.bilibili.com/353792257
+      params:
+        icon: bilibili_icon
+
+related:
+  includeNewer: true
+  threshold: 20
+  toLower: false
+  indices:
+    - name: tags
+      weight: 100
+    - name: categories
+      weight: 200
+
+markup:
+  goldmark:
+    renderer:
+      # 允许在 Markdown 中使用内联 HTML（写作台调整文字颜色/字体/字号依赖此能力）
+      unsafe: true
+      # 单个换行即换行，让 Markdown 写作更接近普通编辑器的手感
+      hardWraps: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - - \[
+              - \]
+            - - $$
+              - $$
+          inline:
+            - - \(
+              - \)
+    parser:
+      autoHeadingIDType: github
+  tableOfContents:
+    endLevel: 3
+    ordered: false
+    startLevel: 2
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNoStart: 1
+    lineNos: false
+    tabWidth: 4

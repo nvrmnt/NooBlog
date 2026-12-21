@@ -1,0 +1,187 @@
+$defaultTagBackgrounds: #2f6bf2, #0ea5a4, #e0663a, #8b5cf6, #d9467a;
+$defaultTagColors: #fff, #fff, #fff, #fff, #fff;
+
+/*
+*   Global style
+*/
+:root {
+    --main-top-padding: 18px;
+
+    @include respond(md) {
+        --main-top-padding: 28px;
+    }
+
+    @include respond(xl) {
+        --main-top-padding: 36px;
+    }
+
+    --body-background: #f3f5f9;
+
+    --accent-color: #2f6bf2;
+    --accent-color-darker: #1d54d0;
+    --accent-color-text: #ffffff;
+    --accent-soft: rgba(47, 107, 242, 0.09);
+    --body-text-color: #5b6577;
+
+    --tag-border-radius: 999px;
+
+    --section-separation: 22px;
+
+    --scrollbar-thumb: rgba(100, 116, 139, 0.32);
+    --scrollbar-track: transparent;
+
+    &[data-scheme="dark"] {
+        --body-background: #0d1017;
+        --accent-color: #7aa2ff;
+        --accent-color-darker: #a6c0ff;
+        --accent-color-text: #0b1220;
+        --accent-soft: rgba(122, 162, 255, 0.14);
+        --body-text-color: rgba(255, 255, 255, 0.66);
+        --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+        --scrollbar-track: transparent;
+    }
+}
+
+/**
+*   Global font family
+*/
+:root {
+    --sys-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "HarmonyOS Sans SC", "MiSans", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Droid Sans Fallback", "Helvetica Neue", sans-serif;
+    --zh-font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei",
+        "Noto Sans SC", "Droid Sans Fallback", sans-serif;
+
+    --base-font-family: var(--sys-font-family);
+    --code-font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+}
+
+/*
+*   Card style
+*/
+:root {
+    --card-background: #ffffff;
+    --card-background-selected: #eef2fb;
+    --card-border-color: rgba(15, 23, 42, 0.07);
+
+    --card-text-color-main: #111827;
+    --card-text-color-secondary: #5b6577;
+    --card-text-color-tertiary: #8b94a7;
+    --card-separator-color: rgba(15, 23, 42, 0.08);
+
+    --card-border-radius: 16px;
+
+    --card-padding: 18px;
+
+    @include respond(md) {
+        --card-padding: 26px;
+    }
+
+    @include respond(xl) {
+        --card-padding: 32px;
+    }
+
+    --small-card-padding: 16px 16px;
+
+    @include respond(md) {
+        --small-card-padding: 18px 22px;
+    }
+
+    &[data-scheme="dark"] {
+        --card-background: #151a23;
+        --card-background-selected: #1f2837;
+        --card-border-color: rgba(255, 255, 255, 0.07);
+        --card-text-color-main: rgba(255, 255, 255, 0.92);
+        --card-text-color-secondary: rgba(255, 255, 255, 0.66);
+        --card-text-color-tertiary: rgba(255, 255, 255, 0.46);
+        --card-separator-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+/**
+*   Article content font settings
+*/
+:root {
+    --article-font-family: var(--base-font-family);
+    --font-scale: 1;
+    --article-font-size: calc(1.62rem * var(--font-scale));
+
+    @include respond(md) {
+        --article-font-size: calc(1.72rem * var(--font-scale));
+    }
+
+    --article-line-height: 1.85;
+}
+
+/*
+*   Article content style
+*/
+:root {
+    --blockquote-border-size: 4px;
+    --blockquote-background-color: #f5f7fb;
+
+    --heading-border-size: 4px;
+
+    --link-background-color: 47, 107, 242;
+    --link-background-opacity: 0.5;
+    --link-background-opacity-hover: 0.7;
+
+    --pre-background-color: #f6f8fc;
+    --pre-text-color: #1f2937;
+
+    --code-background-color: rgba(15, 23, 42, 0.06);
+    --code-text-color: #33415c;
+
+    --table-border-color: rgba(15, 23, 42, 0.1);
+    --table-header-background-color: #f5f7fb;
+    --tr-even-background-color: transparent;
+
+    --kbd-border-color: rgba(15, 23, 42, 0.18);
+
+    &[data-scheme="dark"] {
+        --code-background-color: rgba(255, 255, 255, 0.09);
+        --code-text-color: #c9d4ea;
+
+        --table-border-color: rgba(255, 255, 255, 0.1);
+        --table-header-background-color: rgba(255, 255, 255, 0.05);
+        --tr-even-background-color: transparent;
+
+        --blockquote-background-color: #1a2130;
+        --kbd-border-color: rgba(255, 255, 255, 0.22);
+    }
+}
+
+/*
+*   Shadow style
+*/
+:root {
+    --shadow-l1: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+    --shadow-l2: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 30px rgba(15, 23, 42, 0.09);
+    --shadow-l3: 0 6px 16px rgba(15, 23, 42, 0.07), 0 22px 44px rgba(15, 23, 42, 0.1);
+    --shadow-l4: 0 24px 48px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.08);
+
+    &[data-scheme="dark"] {
+        --shadow-l1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.24);
+        --shadow-l2: 0 4px 10px rgba(0, 0, 0, 0.35), 0 16px 34px rgba(0, 0, 0, 0.36);
+        --shadow-l3: 0 10px 24px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.4);
+        --shadow-l4: 0 24px 56px rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+}
+
+[data-scheme="light"] {
+    --pre-text-color: #1f2937;
+    --pre-background-color: #f6f8fc;
+    @import "partials/highlight/light.scss";
+}
+
+[data-scheme="dark"] {
+    --pre-text-color: #f8f8f2;
+    --pre-background-color: #11161f;
+    @import "partials/highlight/dark.scss";
+}
+
+:root {
+    --menu-icon-separation: 14px;
+    --container-padding: 15px;
+    --widget-separation: var(--section-separation);
+}

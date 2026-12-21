@@ -1,0 +1,33 @@
+# 第三方前端库已全部本地化到站点 static/lib/ 下（随站点一起发布），
+# 不再依赖 jsDelivr 等外部 CDN，国内访问更稳定，也不受 CDN 故障影响。
+
+Vibrant:
+    - src: /lib/vibrant/vibrant.min.js
+      type: script
+
+PhotoSwipe:
+    - src: /lib/photoswipe/photoswipe.min.js
+      type: script
+      defer: true
+
+    - src: /lib/photoswipe/photoswipe-ui-default.min.js
+      type: script
+      defer: true
+
+    - src: /lib/photoswipe/default-skin/default-skin.css
+      type: style
+
+    - src: /lib/photoswipe/photoswipe.min.css
+      type: style
+
+KaTeX:
+    - src: /lib/katex/katex.min.css
+      type: style
+
+    - src: /lib/katex/katex.min.js
+      type: script
+      defer: true
+
+    - src: /lib/katex/contrib/auto-render.min.js
+      type: script
+      defer: true

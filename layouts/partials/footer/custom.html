@@ -1,0 +1,38 @@
+{{- /* 全站悬浮组件：阅读进度条、阅读设置面板（字体切换 / 字号调节）、回到顶部、Toast */ -}}
+<div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span></div>
+
+<div class="float-dock" id="float-dock">
+    <button class="dock-btn" id="reading-settings-toggle" type="button" aria-label="阅读设置：字体与字号" aria-expanded="false" aria-controls="reading-panel" title="字体与字号">Aa</button>
+    <button class="dock-btn" id="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+    </button>
+</div>
+
+<div class="reading-panel" id="reading-panel" role="dialog" aria-label="阅读设置" aria-hidden="true">
+    <div class="rp-title">
+        <strong>阅读设置</strong>
+        <button type="button" id="reading-panel-close" aria-label="关闭阅读设置">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+    </div>
+
+    <div class="rp-label">正文字体</div>
+    <div class="rp-fonts" id="rp-fonts" role="group" aria-label="切换正文字体">
+        <button type="button" data-font="sans" title="系统默认字体"><span>默认</span><small>系统</small></button>
+        <button type="button" data-font="round" title="筑紫A圆体（按需加载）"><span>圆体</span><small>圆润</small></button>
+        <button type="button" data-font="song" title="宋体 / 衬线体"><span>宋体</span><small>衬线</small></button>
+        <button type="button" data-font="hei" title="黑体 / 无衬线体"><span>黑体</span><small>简约</small></button>
+        <button type="button" data-font="kai" title="楷体"><span>楷体</span><small>手写</small></button>
+    </div>
+
+    <div class="rp-label">正文字号 <em id="rp-size-value">100%</em></div>
+    <div class="rp-size" id="rp-size" role="group" aria-label="调节正文字号">
+        <button type="button" id="rp-size-dec" aria-label="减小字号">A-</button>
+        <button type="button" class="rp-reset" id="rp-size-reset">重置</button>
+        <button type="button" id="rp-size-inc" aria-label="增大字号">A+</button>
+    </div>
+
+    <p class="rp-tip">设置保存在当前浏览器，仅影响你自己的阅读效果。</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

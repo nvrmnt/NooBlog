@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light dark">
+    <title>写作台 · NooBlog</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../lib/katex/katex.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 启动占位 -->
+        <div id="boot" class="boot">
+            <div class="spinner"></div>
+            <p>正在加载写作台…</p>
+        </div>
+
+        <!-- ============ 登录 ============ -->
+        <section id="view-login" class="auth-view hidden" aria-label="登录">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <div class="auth-logo">N</div>
+                    <h1>NooBlog 写作台</h1>
+                    <p>仅管理员可登录 · 在浏览器里写文章、调样式、点发布</p>
+                </div>
+                <form id="login-form" autocomplete="off" novalidate>
+                    <label class="field">
+                        <span>账号</span>
+                        <input id="login-username" name="username" type="text" placeholder="请输入管理员账号" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+                    </label>
+                    <label class="field">
+                        <span>密码</span>
+                        <div class="input-affix">
+                            <input id="login-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+                            <button type="button" id="toggle-password" class="affix-btn" aria-label="显示或隐藏密码">显示</button>
+                        </div>
+                    </label>
+                    <label class="checkbox-line">
+                        <input type="checkbox" id="login-remember" checked>
+                        <span>7 天内免登录</span>
+                    </label>
+                    <div class="form-error" id="login-error" role="alert"></div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit">进入写作台</button>
+                </form>
+                <div class="auth-foot">
+                    <a href="../">← 返回博客首页</a>
+                    <span>仅限管理员使用</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GitHub Token 设置 ============ -->
+        <section id="view-token" class="auth-view hidden" aria-label="连接 GitHub">
+            <div class="auth-card auth-card--wide">
+                <div class="auth-brand">
+                    <div class="auth-logo">⚙</div>
+                    <h1>连接 GitHub 仓库</h1>
+                    <p>文章会以提交的形式保存到 <b>nvrmnt/hugo-main</b>，并自动触发构建发布。只需要配置一次。</p>
+                </div>
+
+                <ol class="guide-list">
+                    <li>点击下方按钮打开 GitHub 的 Token 创建页（已尽量预填信息，如未生效请手动填写）。</li>
+                    <li><b>Repository access</b> 选择 <code>Only select repositories</code>，并勾选 <code>nvrmnt/hugo-main</code>。</li>
+                    <li><b>Permissions → Repository permissions</b>：把 <code>Contents</code> 设为 <b>Read and write</b>；<code>Actions</code> 设为 <b>Read-only</b>（可选，用于显示发布进度）。</li>
+                    <li>点击 <b>Generate token</b>，复制生成的 <code>github_pat_…</code> 并粘贴到下面。</li>
+                </ol>
+
+                <div class="guide-actions">
+                    <a class="btn btn-ghost" id="token-create-link" target="_blank" rel="noopener">去创建 Token ↗</a>
+                    <span class="hint">Token 只保存在当前浏览器的本地存储中，不会上传到任何第三方。</span>
+                </div>
+
+                <form id="token-form" autocomplete="off">
+                    <label class="field">
+                        <span>GitHub Token</span>
+                        <textarea id="token-input" rows="2" placeholder="github_pat_… 或 ghp_…" spellcheck="false" autocapitalize="off"></textarea>
+                    </label>
+                    <label class="checkbox-line">
+                        <input type="checkbox" id="token-remember" checked>
+                        <span>在这台设备上记住 Token（取消勾选则关闭浏览器后需要重新填写）</span>
+                    </label>
+                    <div class="form-error" id="token-error" role="alert"></div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost" id="token-logout">退出登录</button>
+                        <button type="submit" class="btn btn-primary" id="token-submit">验证并连接</button>
+                    </div>
+                </form>
+                <div class="auth-foot auth-foot--col">
+                    <button type="button" class="link-btn" id="token-memory-tip" hidden>解绑 Token</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 仪表盘 ============ -->
+        <section id="view-dashboard" class="page-view hidden" aria-label="文章管理">
+            <header class="topbar">
+                <div class="topbar-brand">
+                    <span class="brand-dot">N</span>
+                    <span class="brand-text"><b>NooBlog</b><small>写作台</small></span>
+                </div>
+                <nav class="topbar-actions">
+                    <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">查看博客 ↗</a>
+                    <button type="button" class="btn btn-icon btn-ghost btn-sm" id="dash-theme-toggle" title="切换深浅色" aria-label="切换深浅色">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="dash-logout">退出登录</button>
+                </nav>
+            </header>
+
+            <main class="dash-main">
+                <div class="dash-head">
+                    <div>
+                        <h1>文章管理</h1>
+                        <p id="dash-subtitle">正在读取仓库…</p>
+                    </div>
+                    <div class="dash-head-actions">
+                        <button type="button" class="btn btn-ghost" id="dash-refresh">刷新</button>
+                        <button type="button" class="btn btn-primary" id="new-post-btn">＋ 写文章</button>
+                    </div>
+                </div>
+
+                <div class="dash-stats" id="dash-stats"></div>
+
+                <div class="dash-tabs-row">
+                    <div class="dash-tabs" id="dash-tabs" role="tablist">
+                        <button type="button" data-tab="posts" class="is-active" role="tab">文章</button>
+                        <button type="button" data-tab="pages" role="tab">独立页面</button>
+                    </div>
+                    <div class="dash-toolbar">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input id="dash-search" type="search" placeholder="搜索标题、标签、摘要…" autocomplete="off">
+                        </div>
+                        <div class="filter-group" id="dash-filter">
+                            <button type="button" data-status="all" class="is-active">全部</button>
+                            <button type="button" data-status="published">已发布</button>
+                            <button type="button" data-status="draft">草稿</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="post-list" class="post-list"></div>
+                <p class="dash-hint">提示：草稿只有你自己能看到；点击「发布」后约 1 分钟文章上线。修改已发布的文章时，也可以选择「撤回为草稿」让它暂时下线。</p>
+            </main>
+        </section>
+
+        <!-- ============ 编辑器 ============ -->
+        <section id="view-editor" class="page-view hidden" data-pane="write" aria-label="编辑器">
+            <header class="editor-topbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="editor-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m15 18-6-6 6-6"/></svg>
+                    <span class="hide-xs">返回列表</span>
+                </button>
+                <div class="editor-status" id="editor-status" data-tone="saved">
+                    <span class="status-dot"></span>
+                    <span id="editor-status-text">已保存</span>
+                    <a id="editor-view-live" class="status-link" href="#" target="_blank" rel="noopener" hidden>查看文章 ↗</a>
+                </div>
+                <div class="editor-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="editor-meta-toggle">文章设置</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="editor-save-draft">保存草稿</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="editor-publish">发布</button>
+                </div>
+            </header>
+
+            <!-- 文章设置面板 -->
+            <div class="editor-meta" id="editor-meta" hidden>
+                <div class="meta-inner">
+                    <div class="meta-mobile-head">
+                        <span>文章设置</span>
+                        <button type="button" class="btn btn-primary btn-sm" id="meta-close-mobile">完成</button>
+                    </div>
+                    <div class="meta-grid">
+                        <div class="meta-field meta-post-only" id="meta-slug-wrap">
+                            <label for="meta-slug">文章链接（slug）</label>
+                            <div class="slug-input">
+                                <span id="meta-slug-prefix">https://…/p/</span>
+                                <input id="meta-slug" type="text" placeholder="my-first-post" spellcheck="false" autocomplete="off" maxlength="60">
+                            </div>
+                            <small class="hint" id="meta-slug-hint"></small>
+                        </div>
+                        <div class="meta-field">
+                            <label for="meta-date">发布时间（北京时间）</label>
+                            <input id="meta-date" type="datetime-local">
+                        </div>
+                        <div class="meta-field meta-post-only">
+                            <label>封面图</label>
+                            <div class="cover-row">
+                                <div class="cover-preview" id="meta-cover-preview"></div>
+                                <div class="cover-actions">
+                                    <button type="button" class="btn btn-ghost btn-sm" id="meta-cover-upload">上传封面</button>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="meta-cover-remove" hidden>移除封面</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meta-field meta-field--full">
+                            <label for="meta-desc">摘要 <small>显示在文章列表与分享卡片中</small></label>
+                            <textarea id="meta-desc" rows="2" maxlength="200" placeholder="用一两句话概括这篇文章…"></textarea>
+                        </div>
+                        <div class="meta-field meta-post-only">
+                            <label for="meta-cats-input">分类 <small>回车或逗号添加</small></label>
+                            <div class="chips-input">
+                                <div class="chips" id="meta-cats"></div>
+                                <input id="meta-cats-input" type="text" placeholder="如：随笔、教程" maxlength="30" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="meta-field meta-post-only">
+                            <label for="meta-tags-input">标签 <small>回车或逗号添加</small></label>
+                            <div class="chips-input">
+                                <div class="chips" id="meta-tags"></div>
+                                <input id="meta-tags-input" type="text" placeholder="如：Hugo、写作" maxlength="30" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="meta-field meta-field--row meta-post-only">
+                            <label class="switch">
+                                <input type="checkbox" id="meta-pinned">
+                                <span class="switch-ui"></span>
+                                <span>置顶到首页顶部</span>
+                            </label>
+                            <label class="switch">
+                                <input type="checkbox" id="meta-math">
+                                <span class="switch-ui"></span>
+                                <span>数学公式（KaTeX 渲染，正文出现公式时自动开启）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编辑区：左写右预览 -->
+            <div class="editor-wrap">
+                <div class="editor-pane editor-pane--write" id="editor-pane-write">
+                    <div class="editor-title-row">
+                        <textarea id="post-title" class="title-input" rows="1" placeholder="请输入标题…" maxlength="120" spellcheck="false"></textarea>
+                    </div>
+                    <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label="编辑工具栏">
+                        <button type="button" class="tb" data-cmd="undo" title="撤销 (Ctrl+Z)" aria-label="撤销">↶</button>
+                        <button type="button" class="tb" data-cmd="redo" title="重做" aria-label="重做">↷</button>
+                        <span class="tb-sep"></span>
+                        <button type="button" class="tb tb-text" data-cmd="h2" title="二级标题">H2</button>
+                        <button type="button" class="tb tb-text" data-cmd="h3" title="三级标题">H3</button>
+                        <button type="button" class="tb tb-text" data-cmd="bold" title="加粗 (Ctrl+B)"><b>B</b></button>
+                        <button type="button" class="tb tb-text" data-cmd="italic" title="斜体 (Ctrl+I)"><i>I</i></button>
+                        <button type="button" class="tb tb-text" data-cmd="strike" title="删除线"><s>S</s></button>
+                        <button type="button" class="tb tb-text" data-cmd="underline" title="下划线"><u>U</u></button>
+                        <button type="button" class="tb tb-text" data-cmd="code" title="行内代码">&lt;/&gt;</button>
+                        <span class="tb-sep"></span>
+                        <button type="button" class="tb" data-cmd="quote" title="引用" aria-label="引用">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6c0 2-1 3-3 4"/><path d="M19 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6c0 2-1 3-3 4"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="ul" title="无序列表" aria-label="无序列表">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="ol" title="有序列表" aria-label="有序列表">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="task" title="任务清单" aria-label="任务清单">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><path d="m4.8 7.5 1.4 1.4 2.2-2.4"/><line x1="14" y1="7.5" x2="21" y2="7.5"/><line x1="3" y1="16" x2="21" y2="16"/><line x1="3" y1="20" x2="15" y2="20"/></svg>
+                        </button>
+                        <span class="tb-sep"></span>
+                        <button type="button" class="tb" data-cmd="link" title="插入链接 (Ctrl+K)" aria-label="插入链接">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="image" title="上传图片（也可直接粘贴或拖入）" aria-label="上传图片">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="table" title="插入表格" aria-label="插入表格">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 4v16"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="codeblock" title="代码块" aria-label="代码块">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="math" title="数学公式" aria-label="数学公式">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H6l6 7-6 7h12"/></svg>
+                        </button>
+                        <button type="button" class="tb" data-cmd="hr" title="分割线" aria-label="分割线">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                        </button>
+                        <span class="tb-sep"></span>
+                        <button type="button" class="tb tb-style" data-cmd="style" title="文字样式：颜色 / 高亮 / 字体 / 字号" aria-label="文字样式">
+                            <span class="tb-aa">Aa</span><span class="tb-style-label">样式</span>
+                        </button>
+                        <button type="button" class="tb tb-text" data-cmd="clear-style" title="清除选中文字的颜色、字体、字号等样式">清除</button>
+                    </div>
+
+                    <!-- 文字样式面板 -->
+                    <div class="style-popover" id="style-popover" hidden role="dialog" aria-label="文字样式">
+                        <div class="sp-section">
+                            <div class="sp-title">文字颜色</div>
+                            <div class="sp-swatches" id="sp-colors"></div>
+                            <label class="sp-custom">
+                                <input type="color" id="sp-color-custom" value="#2f6bf2" aria-label="自定义文字颜色">
+                                <span>自定义颜色</span>
+                            </label>
+                        </div>
+                        <div class="sp-section">
+                            <div class="sp-title">背景高亮</div>
+                            <div class="sp-swatches" id="sp-bgs"></div>
+                            <label class="sp-custom">
+                                <input type="color" id="sp-bg-custom" value="#ffe58f" aria-label="自定义高亮颜色">
+                                <span>自定义高亮</span>
+                            </label>
+                        </div>
+                        <div class="sp-section">
+                            <div class="sp-title">字体</div>
+                            <div class="sp-fonts" id="sp-fonts"></div>
+                        </div>
+                        <div class="sp-section">
+                            <div class="sp-title">字号（像素）<span id="sp-size-label"></span></div>
+                            <div class="sp-sizes" id="sp-sizes"></div>
+                            <label class="sp-size-custom">
+                                <span>自定义</span>
+                                <input type="number" id="sp-size-custom" min="10" max="72" placeholder="10 ~ 72" inputmode="numeric">
+                                <span>px</span>
+                            </label>
+                        </div>
+                        <div class="sp-foot">
+                            <span class="sp-tip">先在编辑区选中文字；不选中直接点样式会插入「文字」，直接打字即可替换。</span>
+                            <div class="sp-foot-actions">
+                                <button type="button" class="btn btn-ghost btn-xs" id="sp-clear">清除样式</button>
+                                <button type="button" class="btn btn-primary btn-xs" id="sp-close">完成</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-body">
+                        <textarea id="post-body" class="editor-textarea" spellcheck="false" placeholder="开始写点什么吧…&#10;&#10;· 支持标准 Markdown 语法&#10;· 图片可以直接粘贴（Ctrl+V）或拖进来&#10;· 选中文字后点工具栏的「Aa 样式」可以改颜色、字体和字号"></textarea>
+                    </div>
+                    <div class="editor-stats" id="editor-stats">0 字 · 0 行</div>
+                </div>
+
+                <div class="editor-pane editor-pane--preview" id="preview-pane">
+                    <div class="preview-head">
+                        <span class="preview-title">实时预览</span>
+                        <span class="preview-note">与线上文章排版一致 · 图片拖到这里也可以上传</span>
+                    </div>
+                    <div class="preview-scroll">
+                        <article id="preview" class="article-content"></article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 移动端 编辑 / 预览 切换 -->
+            <div class="editor-mobile-tabs" id="editor-mobile-tabs">
+                <button type="button" data-pane="write" class="is-active">编辑</button>
+                <button type="button" data-pane="preview">预览</button>
+            </div>
+
+            <input type="file" id="image-file-input" accept="image/*" multiple hidden>
+            <input type="file" id="cover-file-input" accept="image/*" hidden>
+        </section>
+
+        <div id="modal-root"></div>
+        <div id="toast-root" class="toast-root"></div>
+    </div>
+
+    <noscript>
+        <div style="padding:40px;text-align:center">写作台需要启用 JavaScript 才能使用。</div>
+    </noscript>
+
+    <!-- 本地化的第三方库（与博客前台共用 static/lib） -->
+    <script defer src="../lib/js-yaml/js-yaml.min.js"></script>
+    <script defer src="../lib/markdown-it/markdown-it.min.js"></script>
+    <script defer src="../lib/markdown-it/markdown-it-task-lists.min.js"></script>
+    <script defer src="../lib/dompurify/purify.min.js"></script>
+    <script defer src="../lib/highlight/highlight.min.js"></script>
+    <script defer src="../lib/katex/katex.min.js"></script>
+    <script defer src="../lib/katex/contrib/auto-render.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

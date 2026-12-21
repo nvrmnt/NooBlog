@@ -39,8 +39,8 @@ export const CONFIG = {
         autosavePrefix: "nooblog_studio_autosave_",
     },
 
-    // 登录有效期（毫秒）
-    sessionTTL: 7 * 24 * 60 * 60 * 1000,
+    // 登录有效期（毫秒）：60 天免登录
+    sessionTTL: 60 * 24 * 60 * 60 * 1000,
 
     // 图片上传前压缩的最长边与大小阈值
     image: {

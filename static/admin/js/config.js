@@ -27,7 +27,7 @@ export const CONFIG = {
         // 管理员密码的 PBKDF2-SHA256 派生值（不保存明文）
         salt: "nooblog::studio::admin::v1",
         iterations: 150000,
-        passwordHash: "+iBvUlxBtD+noRUMFdhSmsw7q2vsQHF1djKaz8Ws93I=",
+        passwordHash: "gklMri98o8T2ZiWdiEVxMsRRBJ9/a3NRMl4hd6HD06Y=",
     },
 
     // 浏览器本地存储键名

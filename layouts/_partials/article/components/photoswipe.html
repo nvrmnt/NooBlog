@@ -11,25 +11,118 @@
 <script type="module">
     import gallery from '{{ $galleryScript.RelPermalink }}';
 
-    const articleContent = document.querySelector('.article-content');
-    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    // 注意：不使用顶层 await（旧版 Safari / 旧内核浏览器会整段脚本报语法错误，
+    // 导致图集不折叠、点击图片既不能放大也不能下载）。统一包在 async 函数内。
+    (async () => {
+        const articleContent = document.querySelector('.article-content');
+        if (!articleContent) return;
 
-    if (shouldLoad) {
-        gallery(articleContent);
+        const coverLink = document.querySelector('.article-header .article-image a.image-link');
+        const hasBodyImages = articleContent.querySelectorAll('figure, img.gallery-image').length > 0;
 
-        const PhotoSwipeLightbox = (await import("{{ $lightbox | safeJS }}")).default;
-        const styleHref = "{{ $style | safeJS }}";
+        if (hasBodyImages) {
+            gallery(articleContent);
+        }
 
-        const styleTag = document.createElement('link');
-        styleTag.rel = 'stylesheet';
-        styleTag.href = styleHref;
-        document.head.appendChild(styleTag);
+        if (!hasBodyImages && !coverLink) return;
+
+        if (!document.querySelector('link[data-pswp-style]')) {
+            const styleTag = document.createElement('link');
+            styleTag.rel = 'stylesheet';
+            styleTag.href = '{{ $style }}';
+            styleTag.setAttribute('data-pswp-style', '');
+            document.head.appendChild(styleTag);
+        }
+
+        let PhotoSwipeLightbox;
+        try {
+            [{ default: PhotoSwipeLightbox }] = await Promise.all([
+                import('{{ $lightbox }}'),
+                import('{{ $core }}')
+            ]);
+        } catch (e) {
+            // 加载失败时保留 <a href target="_blank"> 原样，点击会在新标签打开原图
+            console.warn('PhotoSwipe 加载失败，已退回直接打开原图', e);
+            return;
+        }
 
         const lightbox = new PhotoSwipeLightbox({
-            gallerySelector: '.article-content',
-            childSelector: 'figure a.image-link',
-            pswpModule: () => import("{{ $core | safeJS }}")
+            gallerySelector: '.article-content, .article-header',
+            childSelector: 'a.image-link',
+            pswpModule: () => import('{{ $core }}'),
+            bgOpacity: 0.92
         });
+
+        lightbox.on('uiRegister', function () {
+            const pswp = lightbox.pswp;
+
+            // 下载原图按钮（位于关闭按钮左侧）
+            pswp.ui.registerElement({
+                name: 'download',
+                order: 19,
+                isButton: true,
+                tagName: 'a',
+                className: 'pswp__button--download',
+                html: '<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 32 32" width="32" height="32"><path d="M16 6v14m0 0l-5.5-5.5M16 20l5.5-5.5M7.5 25h17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                onInit: (el) => {
+                    el.setAttribute('title', '下载图片');
+                    el.setAttribute('aria-label', '下载图片');
+                    el.setAttribute('rel', 'noopener');
+                    el.setAttribute('target', '_blank');
+
+                    const sync = () => {
+                        const slide = pswp.currSlide;
+                        const data = slide && slide.data;
+                        if (!data) return;
+                        const element = data.element;
+                        const src = data.src || (element && element.getAttribute('href')) || '';
+                        if (!src) return;
+
+                        let name = (element && element.getAttribute('data-download-name')) || '';
+                        if (!name) {
+                            try {
+                                name = decodeURIComponent(src.split('?')[0].split('#')[0].split('/').pop() || '');
+                            } catch (e) {
+                                name = '';
+                            }
+                        }
+                        el.href = src;
+                        el.setAttribute('download', name || 'image');
+                    };
+
+                    sync();
+                    pswp.on('change', sync);
+                }
+            });
+
+            // 底部图片说明（取排版中的 figcaption）
+            pswp.ui.registerElement({
+                name: 'caption',
+                order: 9,
+                appendTo: 'root',
+                className: 'pswp__caption-text',
+                html: '',
+                onInit: (el) => {
+                    const sync = () => {
+                        const slide = pswp.currSlide;
+                        const element = slide && slide.data && slide.data.element;
+                        let caption = '';
+                        if (element) {
+                            const figure = element.closest('figure');
+                            const figcaption = figure && figure.querySelector('figcaption');
+                            if (figcaption) caption = figcaption.innerHTML;
+                            else if (element.hasAttribute('data-caption')) caption = element.getAttribute('data-caption');
+                        }
+                        el.innerHTML = caption;
+                        el.classList.toggle('is-empty', !caption);
+                    };
+
+                    sync();
+                    pswp.on('change', sync);
+                }
+            });
+        });
+
         lightbox.init();
-    }
+    })();
 </script>

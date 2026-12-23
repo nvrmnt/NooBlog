@@ -1,0 +1,33 @@
+{{- $ThemeVersion := "4.0.4" -}}
+<footer class="site-footer">
+    <div class="site-footer__top">
+        <section class="copyright">
+            &copy;
+            {{ if and (.Site.Params.footer.since) (ne .Site.Params.footer.since (int (now.Format "2006"))) }}
+                {{ .Site.Params.footer.since }} - 
+            {{ end }}
+            {{ now.Format "2006" }} {{ default .Site.Title .Site.Copyright }}
+            {{ with .Site.Params.footer.customText }}
+                <span>· {{ . | safeHTML }}</span>
+            {{ end }}
+        </section>
+
+        <nav class="site-footer__links" aria-label="页脚导航">
+            <a href="{{ .Site.Home.RelPermalink }}">主页</a>
+            {{ with .Site.GetPage "/page/archives" }}<a href="{{ .RelPermalink }}">归档</a>{{ end }}
+            {{ with .Site.GetPage "/page/links" }}<a href="{{ .RelPermalink }}">友链</a>{{ end }}
+            {{ with .Site.GetPage "/page/about" }}<a href="{{ .RelPermalink }}">关于</a>{{ end }}
+            {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">RSS</a>{{ end }}
+            <a href="{{ "admin/" | relURL }}" title="博客写作台（仅管理员）">写作台</a>
+        </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+        <span>
+            {{- $Generator := `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>` -}}
+            {{- $Theme := printf `<a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="%s">Stack</a>` $ThemeVersion -}}
+            {{- $DesignedBy := `<a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>` -}}
+            {{ T "footer.builtWith" (dict "Generator" $Generator) | safeHTML }} · {{ T "footer.designedBy" (dict "Theme" $Theme "DesignedBy" $DesignedBy) | safeHTML }}
+        </span>
+    </div>
+</footer>

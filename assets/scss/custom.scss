@@ -2963,3 +2963,31 @@ html[data-motion="off"] .article-list article:hover,
 html[data-motion="off"] .hero-post:hover {
     box-shadow: var(--shadow-l1) !important;
 }
+
+/* =========================================================
+   Stack v4 适配：元信息更紧凑；手机端顶栏内子项不留额外底边距
+   ========================================================= */
+.article-meta .inline-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 5px;
+}
+
+.article-meta .inline-meta svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.article-meta .inline-meta > time:not(:last-child),
+.article-meta .inline-meta > .link:not(:last-child) {
+    margin-right: 5px;
+}
+
+@media (max-width: 767px) {
+    /* v4 在手机端用子项 margin-bottom 代替 gap，这里归零让顶栏高度与菜单定位保持紧凑 */
+    .left-sidebar > :not(:last-child) {
+        margin-bottom: 0;
+    }
+}

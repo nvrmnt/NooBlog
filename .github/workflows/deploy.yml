@@ -32,8 +32,15 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.146.5"
-          extended: true
+          hugo-version: "0.173.0"
+
+      # Hugo 0.170+ 已移除 LibSass 与 extended 版，SCSS 统一由 Dart Sass 编译
+      - name: Setup Dart Sass
+        run: |
+          curl -fsSL -o /tmp/dart-sass.tar.gz "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-x64.tar.gz"
+          mkdir -p "$HOME/.local/dart-sass"
+          tar -xzf /tmp/dart-sass.tar.gz -C "$HOME/.local/dart-sass" --strip-components=1
+          echo "$HOME/.local/dart-sass" >> "$GITHUB_PATH"
 
       - name: Configure Pages
         id: pages

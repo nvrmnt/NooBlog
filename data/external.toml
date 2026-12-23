@@ -1,0 +1,13 @@
+# 第三方前端库全部本地化到 static/lib/ 下（随站点一起发布），不依赖外部 CDN。
+# 路径以 / 开头时由项目覆盖的 helper/external.html 自动补 baseURL 前缀。
+
+KaTeX = [
+    { src = "/lib/katex/katex.min.css", type = "style" },
+    { src = "/lib/katex/katex.min.js", type = "script", defer = true },
+    { src = "/lib/katex/contrib/auto-render.min.js", type = "script", defer = true },
+]
+
+[PhotoSwipe]
+    Style    = "/lib/photoswipe/photoswipe.css"
+    Core     = "/lib/photoswipe/photoswipe.esm.min.js"
+    Lightbox = "/lib/photoswipe/photoswipe-lightbox.esm.min.js"

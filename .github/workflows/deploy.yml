@@ -36,10 +36,11 @@ jobs:
           extended: true
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Build with Hugo
-        run: hugo --gc --minify --baseURL "https://nvrmnt.github.io/hugo-main/"
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
         env:
           HUGO_ENVIRONMENT: production
 

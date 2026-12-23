@@ -27,7 +27,7 @@ slug: about
 ## 关于本站
 
 - 使用 [Hugo](https://gohugo.io/) 构建，主题基于 [Stack](https://github.com/CaiJimmy/hugo-theme-stack) 改造
-- 源码托管在 [GitHub](https://github.com/nvrmnt/hugo-main)，每次发布自动构建部署
+- 源码托管在 [GitHub](https://github.com/nvrmnt/NooBlog)，每次发布自动构建部署
 - 文章由站内写作台撰写，支持 Markdown、图文混排与文字样式
 
 ## 联系我

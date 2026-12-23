@@ -25,6 +25,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+{{- /* Umami 访问统计：仅博客前台加载，写作台 /admin/ 是独立静态页不纳入统计 */}}
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c550d7ae-39b6-4bf5-95fa-c6dfe5463b2e"></script>
 <meta name="format-detection" content="telephone=no">
 {{- if and .IsPage (eq .Section "post") -}}
     {{- $ld := dict

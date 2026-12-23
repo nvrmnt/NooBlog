@@ -11,7 +11,7 @@
 export const CONFIG = {
     // GitHub 仓库（写作台通过 GitHub API 把文章提交到该仓库）
     owner: "nvrmnt",
-    repo: "hugo-main",
+    repo: "NooBlog",
     branch: "main",
 
     // 内容目录（与 hugo.yaml 中的配置保持一致）
@@ -19,7 +19,7 @@ export const CONFIG = {
     pagesDir: "content/page",
 
     // 博客线上地址（用于「查看文章」与预览链接）
-    siteUrl: "https://nvrmnt.github.io/hugo-main/",
+    siteUrl: "https://nvrmnt.github.io/NooBlog/",
 
     // 管理员账号（单用户）
     auth: {
@@ -51,5 +51,5 @@ export const CONFIG = {
     },
 
     // 站内图片链接前缀（预览时把 /p/ 等站内绝对路径补齐到站点子路径）
-    basePath: "/hugo-main/",
+    basePath: "/NooBlog/",
 };

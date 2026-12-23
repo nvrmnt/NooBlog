@@ -1,4 +1,4 @@
-baseURL: "https://nvrmnt.github.io/hugo-main/"
+baseURL: "https://nvrmnt.github.io/NooBlog/"
 languageCode: zh-CN
 defaultContentLanguage: zh-cn
 hasCJKLanguage: true
@@ -121,7 +121,7 @@ menu:
   social:
     - identifier: github
       name: GitHub
-      url: https://github.com/nvrmnt/hugo-main
+      url: https://github.com/nvrmnt/NooBlog
       params:
         icon: brand-github
     - identifier: bilibili
